@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artist TXT Converter</title>
+
+<style>
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#f2f2f2;
+    margin:30px;
+}
+
+h1{
+    text-align:center;
+}
+
+#artists{
+    max-width:1000px;
+    margin:auto;
+}
+
+.artist{
+    background:white;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,.1);
+}
+
+.artist h2{
+    margin-top:0;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    font-size:16px;
+    margin-bottom:10px;
+    box-sizing:border-box;
+}
+
+textarea{
+    width:100%;
+    height:180px;
+    resize:vertical;
+    padding:10px;
+    font-size:15px;
+    box-sizing:border-box;
+}
+
+.buttons{
+    text-align:center;
+    margin-top:30px;
+}
+
+button{
+    padding:14px 28px;
+    font-size:17px;
+    margin:8px;
+    cursor:pointer;
+    border:none;
+    border-radius:8px;
+    background:#2b7cff;
+    color:white;
+}
+
+button:hover{
+    background:#135fd1;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Artist TXT Converter</h1>
+
+<div id="artists"></div>
+
+<div class="buttons">
+    <button onclick="addArtist()">+ Add Artist</button>
+    <button onclick="exportTXT()">Export TXT</button>
+</div>
+
+
+<script>
+
+const container=document.getElementById("artists");
+
+
+function addArtist(){
+
+    const div=document.createElement("div");
+    div.className="artist";
+
+    div.innerHTML=`
+
+        <h2>Artist</h2>
+
+        <label><strong>Name</strong></label>
+        <input type="text" class="name" placeholder="Drag or type artist name">
+
+
+        <label><strong>Bio</strong></label>
+        <textarea class="bio" placeholder="Drag or paste artist bio here"></textarea>
+
+
+        <label><strong>Link</strong></label>
+        <input type="text" class="link" placeholder="https://artistwebsite.com">
+
+    `;
+
+    container.appendChild(div);
+}
+
+
+// Create 10 boxes initially
+for(let i=0;i<10;i++){
+    addArtist();
+}
+
+
+
+function exportTXT(){
+
+    let output="";
+
+
+    document.querySelectorAll(".artist").forEach(artist=>{
+
+        const name=artist.querySelector(".name").value.trim();
+        const bio=artist.querySelector(".bio").value.trim();
+        const link=artist.querySelector(".link").value.trim();
+
+
+        if(name==="" && bio==="") return;
+
+
+        output += `---ARTIST---
+Name: ${name}
+Bio: ${bio}
+Link: ${link}
+
+`;
+
+    });
+
+
+    const blob=new Blob([output],{
+        type:"text/plain;charset=utf-8"
+    });
+
+
+    const link=document.createElement("a");
+
+    link.href=URL.createObjectURL(blob);
+    link.download="artists.txt";
+    link.click();
+
+    URL.revokeObjectURL(link.href);
+
+}
+
+</script>
+
+</body>
+</html>
